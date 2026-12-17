@@ -208,5 +208,29 @@
     "step": "pipeline",
     "status": "error",
     "detail": "Command '['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', 'clips.txt', '-i', 'voice.mp3', '-f', 'lavfi', '-i', \"aevalsrc='0.35*sin(2*PI*52*t)+0.25*sin(2*PI*56*t)':s=44100:d=76.20\", '-f', 'lavfi', '-i', \"aevalsrc='0.7*bandpass(0.8*random(1)+0.4*sin(2*PI*3.2*t),900,650)*(0.5+0.5*sin(2*PI*2.4*t))':s=44100:d=2.4\", '-f', 'lavfi', '-i', \"aevalsrc='0.65*sin(2*PI*(340+95*sin(2*PI*5*t))*t)*exp(-0.9*t)*(0.5+0.5*sin(2*PI*3.5*t))':s=44100:d=2.2\", '-f', 'lavfi', '-i', \"aevalsrc='0.75*sin(2*PI*(420+120*sin(2*PI*6*t))*t)*abs(sin(2*PI*4.5*t))*exp(-0.8*t)':s=44100:d=1.8\", '-f', 'lavfi', '-i', \"aevalsrc='0.95*sin(2*PI*(1650-950*t+220*sin(2*PI*18*t))*t)*exp(-2.8*t)':s=44100:d=0.9\", '-filter_complex', \"[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill:enable='between(t,57.91,58.03)',subtitles=subs.srt:force_style='FontName=DejaVu Sans,FontSize=8,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=1.5,Shadow=1,Alignment=10,MarginL=80,MarginR=80'[v];[2:a]volume=0.14[drone];[3:a]adelay=21334|21334,volume=0.35[pant];[4:a]adelay=38098|38098,volume=0.32[cry];[5:a]adelay=48765|48765,volume=0.34[laugh];[6:a]adelay=57908|57908,volume=0.52[scream];[1:a][drone][pant][cry][laugh][scream]amix=inputs=6:duration=first:dropout_transition=2[a]\", '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', 'output_short.mp4']' returned non-zero exit status 234."
+  },
+  {
+    "ts": "2026-12-17T10:47:37.883347+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Slow Indian Female Horror + Emotion SFX pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:47:41.400150+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Watcher of Boulevard\n\nIn nineteen hundred fourteen, a brutal massacre inside a remote Iowa farmhouse shattered the quiet of a small midwestern town. A family of eight, along with two visiting children, went to sleep in their beds and never woke up, slaughtered in the dead of night with an ax. For days, the community panicked while investigators found almost no clues, except for a lingering smell of cheap cigarette smoke in the attic. Neighbors whispered about strange drifters, but the local sheriff had a different, darker theory about who let the killer inside. The autopsy revealed something chilling that upended the entire investigation: the heavy front door had been unlocked from the inside all along. It was not a violent break-in by a passing stranger, but a deliberate invitation given by someone living under that exact same roof."
+  },
+  {
+    "ts": "2026-12-17T10:49:12.538876+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered The Watcher of Boulevard (1/8 Hollywood AI scenes)."
+  },
+  {
+    "ts": "2026-12-17T10:49:19.027280+00:00",
+    "step": "telegram_video",
+    "status": "ok",
+    "detail": "Sent The Watcher of Boulevard and updated history.json."
   }
 ]
