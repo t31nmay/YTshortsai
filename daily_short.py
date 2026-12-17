@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import time
 from datetime import datetime, timezone
 import requests
 
@@ -30,7 +31,7 @@ def log_event(step, status, detail=""):
     )
 
 
-def generate_script():
+def generate_script(retries=3):
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
         f"gemini-3.5-flash-lite:generateContent?key={GEMINI_API_KEY}"
@@ -50,15 +51,19 @@ def generate_script():
             }
         ]
     }
-    resp = requests.post(url, json=payload, timeout=30)
-    data = resp.json()
-    if "error" in data:
-        msg = data["error"].get("message", str(data["error"]))
-        raise RuntimeError(f"Gemini API ({resp.status_code}): {msg}")
-    candidates = data.get("candidates")
-    if not candidates:
-        raise RuntimeError(f"No candidates returned: {data}")
-    return candidates[0]["content"]["parts"][0]["text"].strip()
+    for attempt in range(1, retries + 1):
+        resp = requests.post(url, json=payload, timeout=30)
+        data = resp.json()
+        if resp.status_code == 503 and attempt < retries:
+            time.sleep(attempt * 5)
+            continue
+        if "error" in data:
+            msg = data["error"].get("message", str(data["error"]))
+            raise RuntimeError(f"Gemini API ({resp.status_code}): {msg}")
+        candidates = data.get("candidates")
+        if not candidates:
+            raise RuntimeError(f"No candidates returned: {data}")
+        return candidates[0]["content"]["parts"][0]["text"].strip()
 
 
 def build_video(script_text):
