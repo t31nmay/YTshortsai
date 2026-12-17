@@ -1,0 +1,14 @@
+[
+  {
+    "ts": "2026-12-17T07:14:26.347809+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Daily Short pipeline started."
+  },
+  {
+    "ts": "2026-12-17T07:14:30.900873+00:00",
+    "step": "pipeline",
+    "status": "error",
+    "detail": "'candidates'"
+  }
+]
