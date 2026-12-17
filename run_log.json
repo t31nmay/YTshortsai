@@ -154,5 +154,29 @@
     "step": "telegram_video",
     "status": "ok",
     "detail": "Sent The Watcher of Westfield and updated history.json."
+  },
+  {
+    "ts": "2026-12-17T10:25:27.666358+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "8-Scene Serious Horror 2-Part pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:25:37.103460+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Watcher of Boulevard\n\nIn nineteen ninety-nine, a Missouri couple thought they finally bought their dream home on Boulevard. They unpacked their lives, completely unaware of the chilling correspondence already waiting in the mailbox. The first letter arrived quietly on a Tuesday, penned in neat, hurried block letters from an anonymous sender simply calling himself The Watcher. He claimed his family had watched the house for decades, and now, it was his turn to rotate the watch. At first, the local police dismissed it as a bizarre prank by a disgruntled neighbor. But then, the second letter arrived, referencing specific details about the layout of the nursery before the baby's furniture was even assembled. The terrified couple bolted their doors tight, only to find the next morning that The Watcher had left a note specifically mocking their deadbolts. Just as they packed their bags to flee forever, the final line of that last letter revealed he was already inside."
+  },
+  {
+    "ts": "2026-12-17T10:27:48.686073+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered The Watcher of Boulevard with 8 scenes."
+  },
+  {
+    "ts": "2026-12-17T10:27:56.006246+00:00",
+    "step": "telegram_video",
+    "status": "ok",
+    "detail": "Sent The Watcher of Boulevard and updated history.json."
   }
 ]
