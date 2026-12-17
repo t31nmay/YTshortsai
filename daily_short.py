@@ -101,17 +101,57 @@ def generate_story(state, retries=3):
         return json.loads(raw_text)
 
 
-def fetch_scene_images(scenes):
+def make_fallback_image(out_path, index):
+    palettes = ["0x1a0508", "0x080d1a", "0x140814", "0x0e0e0e"]
+    color = palettes[index % len(palettes)]
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"color=c={color}:s=1080x1920:d=1",
+            "-vf",
+            "geq=lum='p(X,Y)*(1-0.65*hypot(X-540,Y-960)/1100)':cb=128:cr=128,noise=alls=22:allf=t+u",
+            "-frames:v",
+            "1",
+            out_path,
+        ],
+        check=True,
+    )
+
+
+def fetch_scene_images(scenes, retries=3):
     paths = []
     for i, scene_prompt in enumerate(scenes[:4]):
         full_prompt = f"cinematic dark horror photography, eerie lighting, hyperrealistic, vertical 9:16, {scene_prompt}"
         encoded = urllib.parse.quote(full_prompt)
-        url = f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&nologo=true&seed={int(time.time()) + i}"
         out_path = f"scene_{i}.jpg"
-        resp = requests.get(url, timeout=60)
-        resp.raise_for_status()
-        with open(out_path, "wb") as f:
-            f.write(resp.content)
+        downloaded = False
+
+        for attempt in range(1, retries + 1):
+            seed = int(time.time()) + i * 10 + attempt
+            url = f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&nologo=true&seed={seed}"
+            try:
+                resp = requests.get(url, timeout=60)
+                if resp.status_code == 503 and attempt < retries:
+                    time.sleep(attempt * 4)
+                    continue
+                resp.raise_for_status()
+                if len(resp.content) < 4096:
+                    raise RuntimeError("Empty or invalid image response")
+                with open(out_path, "wb") as f:
+                    f.write(resp.content)
+                downloaded = True
+                break
+            except Exception:
+                if attempt < retries:
+                    time.sleep(attempt * 4)
+
+        if not downloaded:
+            make_fallback_image(out_path, i)
+
         paths.append(out_path)
     return paths
 
@@ -157,7 +197,6 @@ def build_video(script_text, image_paths):
     seg_dur = total_dur / len(image_paths)
     scare_time = max(2.0, total_dur * 0.72)
 
-    # Render each scene with a smooth Ken Burns zoom
     clips = []
     for i, img in enumerate(image_paths):
         clip = f"clip_{i}.mp4"
@@ -193,7 +232,6 @@ def build_video(script_text, image_paths):
         for c in clips:
             f.write(f"file '{c}'\n")
 
-    # Add jumpscare flash + horror drone + jumpscare hit + clean bottom captions
     filter_complex = (
         f"[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill:enable='between(t,{scare_time:.2f},{scare_time+0.12:.2f})',"
         f"subtitles=subs.srt:force_style='"
@@ -278,7 +316,7 @@ def main():
         log_event("script", "ok", f"TITLE: {title}\n\n{script}")
         images = fetch_scene_images(scenes)
         build_video(script, images)
-        log_event("render", "ok", f"Rendered {title} with {len(images)} AI scenes + jumpscare.")
+        log_event("render", "ok", f"Rendered {title} with {len(images)} scenes + jumpscare.")
         send_video("output_short.mp4", caption=f"{title}\n\n{script}")
 
         if story.get("part") == 1:
