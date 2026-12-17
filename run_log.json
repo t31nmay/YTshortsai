@@ -10,5 +10,17 @@
     "step": "pipeline",
     "status": "error",
     "detail": "'candidates'"
+  },
+  {
+    "ts": "2026-12-17T09:42:08.057280+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Daily Short pipeline started."
+  },
+  {
+    "ts": "2026-12-17T09:42:08.810219+00:00",
+    "step": "pipeline",
+    "status": "error",
+    "detail": "'candidates'"
   }
 ]
