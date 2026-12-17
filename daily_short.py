@@ -98,6 +98,24 @@ def build_video(script_text):
     )
 
 
+def send_video(video_path="output_short.mp4", caption=""):
+    url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendVideo"
+    with open(video_path, "rb") as video_file:
+        resp = requests.post(
+            url,
+            data={
+                "chat_id": TG_CHAT_ID,
+                "caption": caption[:1024],
+                "supports_streaming": "true",
+            },
+            files={"video": ("output_short.mp4", video_file, "video/mp4")},
+            timeout=120,
+        )
+    result = resp.json()
+    if not result.get("ok"):
+        raise RuntimeError(f"Telegram sendVideo failed: {result}")
+
+
 def main():
     try:
         log_event("start", "info", "Daily Short pipeline started.")
@@ -105,6 +123,8 @@ def main():
         log_event("script", "ok", script)
         build_video(script)
         log_event("render", "ok", "Rendered output_short.mp4.")
+        send_video("output_short.mp4", caption=script)
+        log_event("telegram_video", "ok", "Sent output_short.mp4 to Telegram.")
     except Exception as e:
         log_event("pipeline", "error", str(e))
 
