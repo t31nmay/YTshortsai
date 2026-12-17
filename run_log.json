@@ -22,5 +22,17 @@
     "step": "pipeline",
     "status": "error",
     "detail": "'candidates'"
+  },
+  {
+    "ts": "2026-12-17T09:49:52.437703+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Daily Short pipeline started."
+  },
+  {
+    "ts": "2026-12-17T09:49:53.189827+00:00",
+    "step": "pipeline",
+    "status": "error",
+    "detail": "Gemini API (404): This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
   }
 ]
