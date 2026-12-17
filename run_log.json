@@ -112,5 +112,23 @@
     "step": "telegram_video",
     "status": "ok",
     "detail": "Sent output_short.mp4 and updated history.json."
+  },
+  {
+    "ts": "2026-12-17T10:13:19.017119+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Real Horror 2-Part pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:13:21.061936+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Watcher of Boulevard\n\nIn 2014, a family bought their dream home in Westfield, New Jersey, but days after moving in, the terrifying letters began. The anonymous sender, calling themselves The Watcher, claimed the house had been watched by their family for decades. The chilling notes grew increasingly aggressive, describing the young children and asking if they could hear the blood in the walls. Driven by absolute terror and unable to sleep, the family fled before ever spending a single night inside. But who was writing the letters? Follow for Part 2 to uncover the shocking truth."
+  },
+  {
+    "ts": "2026-12-17T10:13:23.052023+00:00",
+    "step": "pipeline",
+    "status": "error",
+    "detail": "503 Server Error: Service Unavailable for url: https://image.pollinations.ai/prompt/cinematic%20dark%20horror%20photography%2C%20eerie%20lighting%2C%20hyperrealistic%2C%20vertical%209%3A16%2C%20A%20grand%2C%20dark%20suburban%20house%20at%20dusk%20in%20Westfield%20New%20Jersey%2C%20ominous%20shadows%20stretching%20across%20the%20lawn%2C%20photorealistic%20horror?width=1080&height=1920&nologo=true&seed=1797502401"
   }
 ]
