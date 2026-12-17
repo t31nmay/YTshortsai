@@ -54,38 +54,35 @@ def generate_story(state, retries=5):
 
     if pending:
         prompt = (
-            f"Write PART 2 (the full resolution) of this real US horror, criminal, or ghost case: '{pending['title']}'. "
+            f"Write PART 2 (the unhinged payoff/resolution) of this brainrot story: '{pending['title']}'. "
             f"Part 1 left off at: {pending['cliffhanger']}. "
-            "Length: 145-170 words (~50-60 seconds at brisk storytelling speed). "
-            "Tone: dark, tense, engaging storytelling—NO cheesy AI cliches. "
-            "Structure: (1) Immediate 1-line hook, (2) Body revealing what happened next, "
-            "(3) Real shocking plot twist, (4) Haunting final detail. "
-            "Provide 14 chronological visual prompts showing AI-generated people and exact scene scenarios, alternating angles (wide, close-up, low-angle, over-the-shoulder) and first-person POV of the main character. "
+            "Length: 140-165 words (~45-55 seconds at fast brainrot storytelling speed). "
+            "Tone: chaotic, deadpan-yet-hyperbolic internet brainrot storytelling, escalating absurdity, punchy lines. "
+            "Provide 14 chronological visual prompts with exaggerated characters, surreal scenarios, and varied angles/POV (wide, close-up, low-angle, first-person POV). "
             "Return ONLY valid JSON: "
             '{"title": "' + pending["title"] + ' (Part 2)", '
             '"part": 2, '
             '"script": "spoken narration only", '
             '"cliffhanger": "", '
-            '"scenes": ["14 chronological scene prompts with people, scenario, and angle/POV"]}'
+            '"scenes": ["14 chronological brainrot scene prompts with characters, scenario, and angle/POV"]}'
         )
     else:
-        avoid = f"Do NOT repeat: {used}" if used else "Pick a fresh real case."
+        avoid = f"Do NOT repeat: {used}" if used else "Invent a fresh absurd brainrot saga."
         prompt = (
-            "Pick ONE real US horror incident, recorded criminal case, documented ghost sighting, or famous American urban legend. "
+            "Create an original, hilarious, chaotic internet brainrot story (absurd boss fights, cursed routines, NPC/sigma/ohio-style escalation, surreal stakes). "
             f"{avoid} "
-            "Write PART 1 of a 2-part story (145-170 words, ~50-60 seconds at brisk storytelling speed). "
-            "Tone: dark, tense, gripping storytelling—NO cheesy AI phrasing. "
-            "Structure: (1) Sharp 1-sentence hook in first 2 seconds, "
-            "(2) Body telling the real incident step by step, "
-            "(3) Early plot twist in Part 1, "
-            "(4) Suspenseful cliffhanger for Part 2. "
-            "Provide 14 chronological visual prompts showing AI-generated people and exact scene scenarios, alternating angles (wide, close-up, low-angle, over-the-shoulder) and first-person POV of the main character. "
+            "Write PART 1 of a 2-part story (140-165 words, ~45-55 seconds at fast storytelling speed). "
+            "Structure: (1) Immediate wild 1-sentence hook in first 2 seconds, "
+            "(2) Escalating absurd events step by step, "
+            "(3) Ridiculous mid-story twist, "
+            "(4) Cliffhanger cutting right before the climax for Part 2. "
+            "Provide 14 chronological visual prompts with exaggerated characters, surreal scenarios, and varied angles/POV (wide, close-up, low-angle, first-person POV). "
             "Return ONLY valid JSON: "
             '{"title": "Short 4-6 word title", '
             '"part": 1, '
             '"script": "spoken narration only", '
             '"cliffhanger": "exact last 2 sentences", '
-            '"scenes": ["14 chronological scene prompts with people, scenario, and angle/POV"]}'
+            '"scenes": ["14 chronological brainrot scene prompts with characters, scenario, and angle/POV"]}'
         )
 
     models = ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
@@ -117,10 +114,10 @@ def generate_story(state, retries=5):
 
 
 def make_fallback_image(out_path, index):
-    glow_colors = ["0x8b1e24", "0x2b4c7e", "0x5e2b7e", "0x7a4b1e"]
+    glow_colors = ["0xff2a85", "0x00e5ff", "0xffb703", "0x8338ec"]
     glow = glow_colors[index % len(glow_colors)]
-    cx = 280 + ((index * 170) % 520)
-    cy = 460 + ((index * 210) % 880)
+    cx = 260 + ((index * 175) % 540)
+    cy = 440 + ((index * 215) % 900)
     subprocess.run(
         [
             "ffmpeg",
@@ -128,15 +125,15 @@ def make_fallback_image(out_path, index):
             "-f",
             "lavfi",
             "-i",
-            "color=c=0x09090d:s=1080x1920:d=1",
+            "color=c=0x11091c:s=1080x1920:d=1",
             "-f",
             "lavfi",
             "-i",
             f"color=c={glow}:s=720x720:d=1",
             "-filter_complex",
-            f"[1:v]gblur=sigma=120,format=rgba,colorchannelmixer=aa=0.5[beam];"
+            f"[1:v]gblur=sigma=110,format=rgba,colorchannelmixer=aa=0.55[beam];"
             f"[0:v][beam]overlay={cx}:{cy}:shortest=1,"
-            f"noise=alls=38:allf=t+u,vignette=PI/3.4",
+            f"noise=alls=25:allf=t+u,vignette=PI/3.8",
             "-frames:v",
             "1",
             out_path,
@@ -152,9 +149,9 @@ def fetch_scene_images(scenes, retries=2):
 
     for i, scene_prompt in enumerate(scenes[:14]):
         full_prompt = (
-            "1990s cel animation horror scene, hand-painted cel shading, crisp ink outlines, "
-            "heavy 90s film grain, expressive characters, dramatic shadows, vertical 9:16, "
-            f"{scene_prompt}"
+            "1990s cel animation chaotic meme brainrot style, hand-painted cel shading, "
+            "bold ink outlines, vibrant neon-retro lighting, expressive exaggerated faces, "
+            f"90s film grain, vertical 9:16, {scene_prompt}"
         )
         encoded = urllib.parse.quote(full_prompt)
         out_path = f"scene_{i}.jpg"
@@ -197,11 +194,11 @@ def make_short_srt(script_text, total_dur, srt_path="subs.srt"):
     if not words:
         return
     chunks = [" ".join(words[i : i + 3]) for i in range(0, len(words), 3)]
-    step = (total_dur - 0.25) / len(chunks)
+    step = (total_dur - 0.2) / len(chunks)
     lines = []
     for idx, chunk in enumerate(chunks):
         start = max(0.0, idx * step)
-        end = max(start + 0.22, min(total_dur, (idx + 1) * step - 0.03))
+        end = max(start + 0.2, min(total_dur, (idx + 1) * step - 0.03))
 
         def fmt(sec):
             h = int(sec // 3600)
@@ -228,7 +225,7 @@ def get_audio_duration(audio_path):
             audio_path,
         ]
     )
-    return float(out.decode().strip()) + 0.35
+    return float(out.decode().strip()) + 0.3
 
 
 def build_video(script_text, image_paths):
@@ -240,8 +237,8 @@ def build_video(script_text, image_paths):
             "edge-tts",
             "--voice",
             "en-US-GuyNeural",
-            "--rate=+4%",
-            "--pitch=-4Hz",
+            "--rate=+14%",
+            "--pitch=+2Hz",
             "--file",
             "script.txt",
             "--write-media",
@@ -255,13 +252,13 @@ def build_video(script_text, image_paths):
 
     num_clips = max(1, len(image_paths))
     seg_dur = total_dur / num_clips
-    scare_time = max(2.0, total_dur * 0.78)
+    hit_time = max(1.5, total_dur * 0.75)
 
     clips = []
     for i, img in enumerate(image_paths[:14]):
         clip = f"clip_{i}.mp4"
         frames = max(1, int(seg_dur * 24))
-        zoom_expr = "min(zoom+0.0022,1.24)" if i % 2 == 0 else "if(eq(on,1),1.2,max(1.0,zoom-0.0022))"
+        zoom_expr = "min(zoom+0.0028,1.28)" if i % 2 == 0 else "if(eq(on,1),1.22,max(1.0,zoom-0.0028))"
         subprocess.run(
             [
                 "ffmpeg",
@@ -272,8 +269,8 @@ def build_video(script_text, image_paths):
                 img,
                 "-vf",
                 f"scale=1240:2204:force_original_aspect_ratio=increase,crop=1080:1920,"
-                f"zoompan=z='{zoom_expr}':d={frames}:x='iw/2-(iw/zoom/2)+45*sin(on/10)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=24,"
-                f"eq=contrast=1.25:saturation=1.12:brightness=-0.02,noise=alls=22:allf=t+u,vignette=PI/3.8",
+                f"zoompan=z='{zoom_expr}':d={frames}:x='iw/2-(iw/zoom/2)+55*sin(on/8)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=24,"
+                f"eq=contrast=1.22:saturation=1.25:brightness=0.02,noise=alls=18:allf=t+u,vignette=PI/4.0",
                 "-t",
                 f"{seg_dur:.2f}",
                 "-c:v",
@@ -299,16 +296,16 @@ def build_video(script_text, image_paths):
             f.write(f"file '{c}'\n")
 
     filter_complex = (
-        f"[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=white@0.8:t=fill:enable='between(t,{scare_time:.2f},{scare_time+0.12:.2f})',"
+        f"[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=white@0.75:t=fill:enable='between(t,{hit_time:.2f},{hit_time+0.10:.2f})',"
         f"subtitles=subs.srt:force_style='"
         f"FontName=DejaVu Sans,FontSize=8,Bold=1,"
         f"PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
         f"BorderStyle=1,Outline=1.5,Shadow=1,"
         f"Alignment=10,MarginL=80,MarginR=80'[v];"
-        f"[1:a]volume=2.2[voice];"
-        f"[2:a]volume=0.09[drone];"
-        f"[3:a]adelay={int(scare_time*1000)}|{int(scare_time*1000)},volume=0.45[scare];"
-        f"[voice][drone][scare]amix=inputs=3:duration=first:dropout_transition=2[a]"
+        f"[1:a]volume=2.3[voice];"
+        f"[2:a]volume=0.07[pulse];"
+        f"[3:a]adelay={int(hit_time*1000)}|{int(hit_time*1000)},volume=0.45[boom];"
+        f"[voice][pulse][boom]amix=inputs=3:duration=first:dropout_transition=2[a]"
     )
 
     subprocess.run(
@@ -326,11 +323,11 @@ def build_video(script_text, image_paths):
             "-f",
             "lavfi",
             "-i",
-            f"aevalsrc='0.35*sin(2*PI*52*t)+0.25*sin(2*PI*56*t)':s=44100:d={total_dur:.2f}",
+            f"aevalsrc='0.3*sin(2*PI*65*t)+0.2*sin(2*PI*130*t)':s=44100:d={total_dur:.2f}",
             "-f",
             "lavfi",
             "-i",
-            "aevalsrc='0.9*sin(2*PI*(1800-1400*t)*t)*exp(-4*t)':s=44100:d=0.6",
+            "aevalsrc='0.9*sin(2*PI*(140-90*t)*t)*exp(-4.5*t)':s=44100:d=0.5",
             "-filter_complex",
             filter_complex,
             "-map",
@@ -396,7 +393,7 @@ def send_video(video_path="output_short.mp4", caption=""):
 
 def main():
     try:
-        log_event("start", "info", "14-Scene 90s Cel Horror pipeline started.")
+        log_event("start", "info", "Brainrot Story Shorts pipeline started.")
         state = load_state()
         story = generate_story(state)
         title = story["title"]
@@ -407,7 +404,7 @@ def main():
         images, ai_count = fetch_scene_images(scenes)
         build_video(script, images)
         size_mb = os.path.getsize("output_short.mp4") / (1024 * 1024)
-        log_event("render", "ok", f"Rendered {title} ({ai_count}/14 90s cel scenes, {size_mb:.1f} MB).")
+        log_event("render", "ok", f"Rendered {title} ({ai_count}/14 brainrot scenes, {size_mb:.1f} MB).")
         send_video("output_short.mp4", caption=f"{title}\n\n{script}")
 
         if story.get("part") == 1:
