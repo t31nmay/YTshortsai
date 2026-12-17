@@ -187,6 +187,8 @@ def fetch_scene_images(scenes, retries=2):
             make_fallback_image(out_path, i)
 
         paths.append(out_path)
+        time.sleep(1.5)
+
     return paths, ai_count
 
 
@@ -278,6 +280,12 @@ def build_video(script_text, image_paths):
                 "libx264",
                 "-preset",
                 "veryfast",
+                "-crf",
+                "28",
+                "-maxrate",
+                "2200k",
+                "-bufsize",
+                "4400k",
                 "-pix_fmt",
                 "yuv420p",
                 clip,
@@ -333,12 +341,18 @@ def build_video(script_text, image_paths):
             "libx264",
             "-preset",
             "veryfast",
+            "-crf",
+            "28",
+            "-maxrate",
+            "2500k",
+            "-bufsize",
+            "5000k",
             "-pix_fmt",
             "yuv420p",
             "-c:a",
             "aac",
             "-b:a",
-            "192k",
+            "128k",
             "output_short.mp4",
         ],
         check=True,
@@ -346,10 +360,9 @@ def build_video(script_text, image_paths):
 
 
 def send_video(video_path="output_short.mp4", caption=""):
-    url = f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendVideo"
     with open(video_path, "rb") as video_file:
         resp = requests.post(
-            url,
+            f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendVideo",
             data={
                 "chat_id": TG_CHAT_ID,
                 "caption": caption[:1024],
@@ -359,8 +372,26 @@ def send_video(video_path="output_short.mp4", caption=""):
             timeout=120,
         )
     result = resp.json()
-    if not result.get("ok"):
-        raise RuntimeError(f"Telegram sendVideo failed: {result}")
+    if result.get("ok"):
+        return
+
+    if resp.status_code == 413 or result.get("error_code") == 413:
+        with open(video_path, "rb") as doc_file:
+            doc_resp = requests.post(
+                f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendDocument",
+                data={
+                    "chat_id": TG_CHAT_ID,
+                    "caption": caption[:1024],
+                },
+                files={"document": ("output_short.mp4", doc_file, "video/mp4")},
+                timeout=120,
+            )
+        doc_result = doc_resp.json()
+        if doc_result.get("ok"):
+            return
+        raise RuntimeError(f"Telegram sendDocument failed after 413: {doc_result}")
+
+    raise RuntimeError(f"Telegram sendVideo failed: {result}")
 
 
 def main():
@@ -375,7 +406,8 @@ def main():
         log_event("script", "ok", f"TITLE: {title}\n\n{script}")
         images, ai_count = fetch_scene_images(scenes)
         build_video(script, images)
-        log_event("render", "ok", f"Rendered {title} ({ai_count}/14 90s cel scenes).")
+        size_mb = os.path.getsize("output_short.mp4") / (1024 * 1024)
+        log_event("render", "ok", f"Rendered {title} ({ai_count}/14 90s cel scenes, {size_mb:.1f} MB).")
         send_video("output_short.mp4", caption=f"{title}\n\n{script}")
 
         if story.get("part") == 1:
