@@ -53,7 +53,7 @@ def add_dramatic_pauses(text):
     return re.sub(r"([.!?])\s+", r"\1 ... ", cleaned)
 
 
-def generate_story(state, retries=3):
+def generate_story(state, retries=5):
     pending = state.get("pending_part2")
     used = state.get("used_titles", [])
 
@@ -93,24 +93,32 @@ def generate_story(state, retries=3):
             '"scenes": ["8 scary Hollywood horror movie scene prompts in order"]}'
         )
 
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"gemini-3.5-flash-lite:generateContent?key={GEMINI_API_KEY}"
-    )
+    models = ["gemini-3.5-flash-lite", "gemini-2.5-flash"]
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    for attempt in range(1, retries + 1):
-        resp = requests.post(url, json=payload, timeout=35)
-        data = resp.json()
-        if resp.status_code == 503 and attempt < retries:
-            time.sleep(attempt * 5)
-            continue
-        if "error" in data:
-            raise RuntimeError(f"Gemini API ({resp.status_code}): {data['error'].get('message', data['error'])}")
-        raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-        return json.loads(raw_text)
+    last_err = ""
+
+    for model_name in models:
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model_name}:generateContent?key={GEMINI_API_KEY}"
+        )
+        for attempt in range(1, retries + 1):
+            resp = requests.post(url, json=payload, timeout=35)
+            data = resp.json()
+            if resp.status_code == 503:
+                last_err = f"Gemini API (503) on {model_name} (attempt {attempt}/{retries})"
+                time.sleep(attempt * 6)
+                continue
+            if "error" in data:
+                msg = data["error"].get("message", str(data["error"]))
+                raise RuntimeError(f"Gemini API ({resp.status_code}) [{model_name}]: {msg}")
+            raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return json.loads(raw_text)
+
+    raise RuntimeError(last_err or "Gemini API 503 across all retry attempts and models.")
 
 
 def make_fallback_image(out_path, index):
