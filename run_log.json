@@ -64,5 +64,29 @@
     "step": "pipeline",
     "status": "error",
     "detail": "Gemini API (503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "ts": "2026-12-17T10:00:56.627880+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Daily Short pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:00:58.723980+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "Most people waste hours organizing their digital life, but you can automate it in ten seconds. Go to your computer settings, open your desktop folder, and create a simple folder action. Tell it to automatically sort every incoming"
+  },
+  {
+    "ts": "2026-12-17T10:01:04.683423+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered output_short.mp4."
+  },
+  {
+    "ts": "2026-12-17T10:01:07.313582+00:00",
+    "step": "telegram_video",
+    "status": "ok",
+    "detail": "Sent output_short.mp4 to Telegram."
   }
 ]
