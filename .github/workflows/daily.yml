@@ -1,0 +1,29 @@
+name: Daily YouTube Short AI
+on:
+  schedule:
+    - cron: "30 12 * * *" # Daily 18:00 IST (12:30 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install requests edge-tts
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python daily_short.py
+      - run: |
+          git config user.name "short-ai"
+          git config user.email "bot@example.com"
+          git add run_log.json
+          git commit -m "Log daily run" || true
+          git push
