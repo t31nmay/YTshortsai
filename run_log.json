@@ -256,5 +256,29 @@
     "step": "pipeline",
     "status": "error",
     "detail": "Telegram sendVideo failed: {'ok': False, 'error_code': 413, 'description': 'Request Entity Too Large'}"
+  },
+  {
+    "ts": "2026-12-17T11:12:22.798761+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "14-Scene 90s Cel Horror pipeline started."
+  },
+  {
+    "ts": "2026-12-17T11:12:26.080973+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Watcher of Boulevard\n\nIn two thousand fourteen, a New Jersey family bought their dream home, only to be hunted by relentless, threatening letters. Derek and Maria Broaddus planned to renovate the grand 1965 colonial on Boulevard, but days before moving in, the first white envelope arrived in the mailbox. It bore no return address, just their newly purchased address scrawled in thick, erratic handwriting. Inside, the writer claimed the property had been watched by their family for decades, promising to reclaim it and demanding young blood for the house. Panicked, the couple contacted the previous owners who admitted receiving a similar bizarre note right before fleeing. Desperate, Derek installed security cameras and called the police, yet surveillance captured nothing unusual in the shadowy perimeter. Then, an ominous second letter arrived, referencing specific details about their children's daily routines that no outsider could possibly know. They were not just being watched; the stalker was already inside their lives."
+  },
+  {
+    "ts": "2026-12-17T11:14:53.898444+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered The Watcher of Boulevard (2/14 90s cel scenes, 13.2 MB)."
+  },
+  {
+    "ts": "2026-12-17T11:14:58.420610+00:00",
+    "step": "telegram_video",
+    "status": "ok",
+    "detail": "Sent The Watcher of Boulevard and updated history.json."
   }
 ]
