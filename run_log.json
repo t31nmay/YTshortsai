@@ -178,5 +178,17 @@
     "step": "telegram_video",
     "status": "ok",
     "detail": "Sent The Watcher of Boulevard and updated history.json."
+  },
+  {
+    "ts": "2026-12-17T10:34:56.624335+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Slow Indian Female Horror + Emotion SFX pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:35:19.050221+00:00",
+    "step": "pipeline",
+    "status": "error",
+    "detail": "Gemini API (503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
   }
 ]
