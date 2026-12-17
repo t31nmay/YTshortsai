@@ -130,5 +130,29 @@
     "step": "pipeline",
     "status": "error",
     "detail": "503 Server Error: Service Unavailable for url: https://image.pollinations.ai/prompt/cinematic%20dark%20horror%20photography%2C%20eerie%20lighting%2C%20hyperrealistic%2C%20vertical%209%3A16%2C%20A%20grand%2C%20dark%20suburban%20house%20at%20dusk%20in%20Westfield%20New%20Jersey%2C%20ominous%20shadows%20stretching%20across%20the%20lawn%2C%20photorealistic%20horror?width=1080&height=1920&nologo=true&seed=1797502401"
+  },
+  {
+    "ts": "2026-12-17T10:15:50.386283+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Real Horror 2-Part pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:15:52.569955+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Watcher of Westfield\n\nIn 2014, a family bought their dream home in Westfield, New Jersey for one point three million dollars. But days before moving in, the first letter arrived. The chillingly polite sender called themselves The Watcher, claiming their family had obsessively watched and guarded the house for decades. Then came the terrifying specifics: they knew the names of the children, where they played, and even mocked the new owners for remodeling the bedrooms. Every single letter grew more unhinged, detailing how they were waiting in the dark shadows. They never moved in, but who was writing them? Follow for Part 2."
+  },
+  {
+    "ts": "2026-12-17T10:17:16.557063+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered The Watcher of Westfield with 4 scenes + jumpscare."
+  },
+  {
+    "ts": "2026-12-17T10:17:21.519288+00:00",
+    "step": "telegram_video",
+    "status": "ok",
+    "detail": "Sent The Watcher of Westfield and updated history.json."
   }
 ]
