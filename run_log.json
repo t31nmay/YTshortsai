@@ -190,5 +190,23 @@
     "step": "pipeline",
     "status": "error",
     "detail": "Gemini API (503): This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+  },
+  {
+    "ts": "2026-12-17T10:41:45.130365+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Slow Indian Female Horror + Emotion SFX pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:42:14.325026+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Ghost Train of Manchaca\n\nIn 1897, a routine locomotive journey through Manchaca, Texas, ended in unimaginable violence. Engineer Joe Gill was navigating the midnight mail train when a band of outlaws ambushed the engine car, demanding the safe. When Gill refused to surrender the keys, they executed him on the spot, dumping his lifeless body onto the iron rails before vanishing into the dark. For decades, locals whispered about the phantom engine that still blew its whistle down the old tracks, recreating the fatal night. But local historians reviewing the original inquest records uncovered a chilling inconsistency in the witness testimony. The surviving brakewheel operator swore the men who boarded the engine never touched the safe. They were searching for something else entirely buried in the coal tender. And as the heavy steel wheels began to turn once more, the shadow in the cab wasn't wearing an engineer's cap."
+  },
+  {
+    "ts": "2026-12-17T10:43:26.955112+00:00",
+    "step": "pipeline",
+    "status": "error",
+    "detail": "Command '['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', 'clips.txt', '-i', 'voice.mp3', '-f', 'lavfi', '-i', \"aevalsrc='0.35*sin(2*PI*52*t)+0.25*sin(2*PI*56*t)':s=44100:d=76.20\", '-f', 'lavfi', '-i', \"aevalsrc='0.7*bandpass(0.8*random(1)+0.4*sin(2*PI*3.2*t),900,650)*(0.5+0.5*sin(2*PI*2.4*t))':s=44100:d=2.4\", '-f', 'lavfi', '-i', \"aevalsrc='0.65*sin(2*PI*(340+95*sin(2*PI*5*t))*t)*exp(-0.9*t)*(0.5+0.5*sin(2*PI*3.5*t))':s=44100:d=2.2\", '-f', 'lavfi', '-i', \"aevalsrc='0.75*sin(2*PI*(420+120*sin(2*PI*6*t))*t)*abs(sin(2*PI*4.5*t))*exp(-0.8*t)':s=44100:d=1.8\", '-f', 'lavfi', '-i', \"aevalsrc='0.95*sin(2*PI*(1650-950*t+220*sin(2*PI*18*t))*t)*exp(-2.8*t)':s=44100:d=0.9\", '-filter_complex', \"[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill:enable='between(t,57.91,58.03)',subtitles=subs.srt:force_style='FontName=DejaVu Sans,FontSize=8,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=1.5,Shadow=1,Alignment=10,MarginL=80,MarginR=80'[v];[2:a]volume=0.14[drone];[3:a]adelay=21334|21334,volume=0.35[pant];[4:a]adelay=38098|38098,volume=0.32[cry];[5:a]adelay=48765|48765,volume=0.34[laugh];[6:a]adelay=57908|57908,volume=0.52[scream];[1:a][drone][pant][cry][laugh][scream]amix=inputs=6:duration=first:dropout_transition=2[a]\", '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', 'output_short.mp4']' returned non-zero exit status 234."
   }
 ]
