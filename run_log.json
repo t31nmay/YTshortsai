@@ -88,5 +88,29 @@
     "step": "telegram_video",
     "status": "ok",
     "detail": "Sent output_short.mp4 to Telegram."
+  },
+  {
+    "ts": "2026-12-17T10:06:45.732098+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Scary Short pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:07:04.511058+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Forest That Spoke Back\n\nIn nineteen-eighty-four, a solo hiker deep in Oregon's wilderness heard a walkie-talkie crackle with his exact voice. He froze, listening to the tiny speaker broadcast his breathing from ten feet ahead. He slowly raised his radio to check if it was transmitting, but the screen was completely shattered, and the battery had been gone for days. Then, the voice on the ground whispered his childhood nickname. He bolted to his truck, locking the doors and staring into the pitch-black treeline. That is when he saw his own face pressed against the driver-side window, smiling."
+  },
+  {
+    "ts": "2026-12-17T10:07:27.872313+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered full-length output_short.mp4 for: The Forest That Spoke Back"
+  },
+  {
+    "ts": "2026-12-17T10:07:34.965725+00:00",
+    "step": "telegram_video",
+    "status": "ok",
+    "detail": "Sent output_short.mp4 and updated history.json."
   }
 ]
