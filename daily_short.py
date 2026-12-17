@@ -315,7 +315,7 @@ def build_video(script_text, image_paths):
         f"[1:a][drone][pant][cry][laugh][scream]amix=inputs=6:duration=first:dropout_transition=2[a]"
     )
 
-    pant_expr = "0.7*bandpass(0.8*random(1)+0.4*sin(2*PI*3.2*t),900,650)*(0.5+0.5*sin(2*PI*2.4*t))"
+    pant_expr = "0.75*(0.7*random(1)+0.3*sin(2*PI*4.5*t))*sin(2*PI*280*t)*(0.5+0.5*sin(2*PI*2.4*t))"
     cry_expr = "0.65*sin(2*PI*(340+95*sin(2*PI*5*t))*t)*exp(-0.9*t)*(0.5+0.5*sin(2*PI*3.5*t))"
     laugh_expr = "0.75*sin(2*PI*(420+120*sin(2*PI*6*t))*t)*abs(sin(2*PI*4.5*t))*exp(-0.8*t)"
     scream_expr = "0.95*sin(2*PI*(1650-950*t+220*sin(2*PI*18*t))*t)*exp(-2.8*t)"
