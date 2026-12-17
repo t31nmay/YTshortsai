@@ -34,5 +34,23 @@
     "step": "pipeline",
     "status": "error",
     "detail": "Gemini API (404): This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+  },
+  {
+    "ts": "2026-12-17T09:53:09.184742+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Daily Short pipeline started."
+  },
+  {
+    "ts": "2026-12-17T09:53:14.047000+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "Most people waste hours organizing their digital files. Stop doing that. You are literally searching for folders that you will never open again. Instead, just dump everything onto one single desktop folder called \"Inbox\" and use your computer's built-in search. On Mac, press Command-Space. On Windows, press Windows-S. Type the file name or even a keyword *inside* the document. Instant results. Your operating system indexes everything, meaning manual sorting is officially dead. Stop managing your files and let artificial intelligence and search do the heavy lifting for you. Try this today and get your time back."
+  },
+  {
+    "ts": "2026-12-17T09:53:24.634773+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered output_short.mp4."
   }
 ]
