@@ -232,5 +232,29 @@
     "step": "telegram_video",
     "status": "ok",
     "detail": "Sent The Watcher of Boulevard and updated history.json."
+  },
+  {
+    "ts": "2026-12-17T10:58:53.009014+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "14-Scene 90s Cel Horror pipeline started."
+  },
+  {
+    "ts": "2026-12-17T10:59:02.882237+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Watcher of Boulevard\n\nIn June 2014, Derek and Maria Broaddus bought their dream home on 657 Boulevard in Westfield, New Jersey, eager to start a quiet family life. Just days after closing, while knee-deep in renovations, the first letter arrived in the mailbox, addressed simply to 'The New Occupant.' The sender claimed their family had watched the property for decades, waiting for fresh blood, and ominously asked if they knew what lay within the walls. At first, the couple dismissed it as a cruel prank by local teenagers. But a second letter soon followed, detailing the exact layout of the house, noting the specific bedrooms where their young children slept, and demanding to know who was in the attic. Police advised silence, while real estate records revealed no prior owners named in the threatening notes. Desperate, Derek checked the security cameras one rainy midnight, his heart stopping as the motion sensor blinked red. Someone was standing right on the front porch, staring directly through the lens."
+  },
+  {
+    "ts": "2026-12-17T11:01:20.429840+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered The Watcher of Boulevard (1/14 90s cel scenes)."
+  },
+  {
+    "ts": "2026-12-17T11:01:24.258634+00:00",
+    "step": "pipeline",
+    "status": "error",
+    "detail": "Telegram sendVideo failed: {'ok': False, 'error_code': 413, 'description': 'Request Entity Too Large'}"
   }
 ]
