@@ -568,5 +568,29 @@
     "step": "telegram_video",
     "status": "ok",
     "detail": "Sent The Ohio Skibidi Aura Protocol and updated history.json."
+  },
+  {
+    "ts": "2026-12-28T13:40:07.906523+00:00",
+    "step": "start",
+    "status": "info",
+    "detail": "Brainrot Story Shorts pipeline started."
+  },
+  {
+    "ts": "2026-12-28T13:40:21.147817+00:00",
+    "step": "script",
+    "status": "ok",
+    "detail": "TITLE: The Ohio Rizzer's Final Doom\n\nBro literally tried to mew in the deepest depths of Ohio, but the level-ten gyatt aura accidentally woke up Baby Gronk's sleep-paralysis demon! I was speed-running my daily unhinged skibidi routine at 3 AM, main-lining liquid caffeine straight through my third eye, when the Wi-Fi router suddenly started floating and speaking fluent Gen-Z slang. Suddenly, the living room floor dissolved into pure lava made of expired prime energy drink, and the dreaded sigma boss, Duke Dennis with a hundred rizz-laser eyes, materialized from the toaster! He dropped a tactical flashbang that played ear-rape bass-boosted phonk music, permanently shattering the local space-time continuum. Just as I prepared my ultimate Ohio realm-expansion jutsu to vaporize him, my phone buzzed with a cursed notification from my sleep-deprived sleep paralysis demon."
+  },
+  {
+    "ts": "2026-12-28T13:42:33.416995+00:00",
+    "step": "render",
+    "status": "ok",
+    "detail": "Rendered The Ohio Rizzer's Final Doom (2/14 brainrot scenes, 7.0 MB)."
+  },
+  {
+    "ts": "2026-12-28T13:42:39.317637+00:00",
+    "step": "telegram_video",
+    "status": "ok",
+    "detail": "Sent The Ohio Rizzer's Final Doom and updated history.json."
   }
 ]
